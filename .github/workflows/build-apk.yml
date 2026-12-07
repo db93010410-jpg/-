@@ -19,7 +19,9 @@ jobs:
           gradle-version: '8.7'
       - name: Unzip & Build APK
         run: |
-          unzip -o FoldRotateControl-AndroidStudio.zip
+          ZIP_FILE=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
+          echo "Found zip: $ZIP_FILE"
+          unzip -o "$ZIP_FILE"
           cd FoldRotateControl
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
